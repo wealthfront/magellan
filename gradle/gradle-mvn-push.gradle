@@ -1,96 +1,77 @@
 /*
  * Originally Chris Banes' https://github.com/chrisbanes/gradle-mvn-push/
  *
- * Edited to create a publishReleasePublicationToMavenRepository task by default
+ * Edited to use AGP's publishing DSL and create a publishReleasePublicationToMavenRepository task by default
  */
 
 apply plugin: 'maven-publish'
 apply plugin: 'signing'
 
-version = VERSION_NAME
-group = GROUP
+def isReleaseBuild = !VERSION_NAME.contains("SNAPSHOT")
 
-def isReleaseBuild() {
-  return VERSION_NAME.contains("SNAPSHOT") == false
-}
+def releaseRepositoryUrl = providers.gradleProperty('RELEASE_REPOSITORY_URL')
+    .orElse("https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/")
+def snapshotRepositoryUrl = providers.gradleProperty('SNAPSHOT_REPOSITORY_URL')
+    .orElse("https://ossrh-staging-api.central.sonatype.com/content/repositories/snapshots/")
 
-def getReleaseRepositoryUrl() {
-  return hasProperty('RELEASE_REPOSITORY_URL') ? RELEASE_REPOSITORY_URL
-      : "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
-}
-
-def getSnapshotRepositoryUrl() {
-  return hasProperty('SNAPSHOT_REPOSITORY_URL') ? SNAPSHOT_REPOSITORY_URL
-      : "https://ossrh-staging-api.central.sonatype.com/content/repositories/snapshots/"
-}
-
-def getRepositoryUsername() {
-  return hasProperty('NEXUS_USERNAME') ? NEXUS_USERNAME : ""
-}
-
-def getRepositoryPassword() {
-  return hasProperty('NEXUS_PASSWORD') ? NEXUS_PASSWORD : ""
-}
-
-def configurePom(pom) {
-  pom.name = POM_NAME
-  pom.packaging = POM_PACKAGING
-  pom.description = POM_DESCRIPTION
-  pom.url = POM_URL
-
-  pom.scm {
-    url = POM_SCM_URL
-    connection = POM_SCM_CONNECTION
-    developerConnection = POM_SCM_DEV_CONNECTION
-  }
-
-  pom.licenses {
-    license {
-      name = POM_LICENCE_NAME
-      url = POM_LICENCE_URL
-      distribution = POM_LICENCE_DIST
-    }
-  }
-
-  pom.developers {
-    developer {
-      id = POM_DEVELOPER_ID
-      name = POM_DEVELOPER_NAME
-    }
-  }
-}
-
-afterEvaluate { project ->
+android {
   publishing {
-    publications {
-      release(MavenPublication) {
+    singleVariant("release") {
+      withSourcesJar()
+      withJavadocJar()
+    }
+  }
+}
+
+publishing {
+  publications {
+    release(MavenPublication) {
+      afterEvaluate {
         from components.release
       }
-    }
-    repositories {
-      maven {
-        def releasesRepoUrl = getReleaseRepositoryUrl()
-        def snapshotsRepoUrl = getSnapshotRepositoryUrl()
-        url = isReleaseBuild() ? releasesRepoUrl : snapshotsRepoUrl
 
-        credentials(PasswordCredentials) {
-          username = getRepositoryUsername()
-          password = getRepositoryPassword()
+      pom {
+        name = POM_NAME
+        packaging = POM_PACKAGING
+        description = POM_DESCRIPTION
+        url = POM_URL
+
+        scm {
+          url = POM_SCM_URL
+          connection = POM_SCM_CONNECTION
+          developerConnection = POM_SCM_DEV_CONNECTION
+        }
+
+        licenses {
+          license {
+            name = POM_LICENCE_NAME
+            url = POM_LICENCE_URL
+            distribution = POM_LICENCE_DIST
+          }
+        }
+
+        developers {
+          developer {
+            id = POM_DEVELOPER_ID
+            name = POM_DEVELOPER_NAME
+          }
         }
       }
     }
   }
 
-  publishing.publications.all { publication ->
-    publication.groupId = GROUP
-    publication.version = VERSION_NAME
+  repositories {
+    maven {
+      url = isReleaseBuild ? releaseRepositoryUrl.get() : snapshotRepositoryUrl.get()
 
-    configurePom(publication.pom)
-  }
-
-  signing {
-    publishing.publications.all { publication ->
-      sign publication
+      credentials(PasswordCredentials) {
+        username = providers.gradleProperty('NEXUS_USERNAME').getOrElse("")
+        password = providers.gradleProperty('NEXUS_PASSWORD').getOrElse("")
+      }
     }
   }
+}
+
+signing {
+  sign publishing.publications.release
 }
