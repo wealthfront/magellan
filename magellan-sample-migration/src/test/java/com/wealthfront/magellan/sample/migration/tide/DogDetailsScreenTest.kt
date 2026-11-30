@@ -7,8 +7,8 @@ import androidx.activity.ComponentActivity
 import androidx.test.core.app.ApplicationProvider
 import com.wealthfront.magellan.lifecycle.LifecycleState
 import com.wealthfront.magellan.lifecycle.transitionToState
-import com.wealthfront.magellan.sample.migration.AppComponentContainer
-import com.wealthfront.magellan.sample.migration.TestAppComponent
+import com.wealthfront.magellan.sample.migration.AppGraphContainer
+import com.wealthfront.magellan.sample.migration.TestAppGraph
 import com.wealthfront.magellan.sample.migration.api.DogImageResponse
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -35,11 +35,11 @@ class DogDetailsScreenTest {
   @Before
   fun setup() {
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val component = ((context as AppComponentContainer).injector() as TestAppComponent)
+    val graph = ((context as AppGraphContainer).injector() as TestAppGraph)
 
     screen = object : DogDetailsScreen(
-      component.api,
-      component.toolbarHelper,
+      graph.api,
+      graph.toolbarHelper,
       "robotic"
     ) {
       override fun createView(context: Context): DogDetailsView {
@@ -48,7 +48,7 @@ class DogDetailsScreenTest {
       }
     }
 
-    coEvery { component.api.getRandomImageForBreed("robotic") } returns breedData
+    coEvery { graph.api.getRandomImageForBreed("robotic") } returns breedData
   }
 
   @Test

@@ -1,16 +1,17 @@
 package com.wealthfront.magellan.sample.migration
 
 import com.wealthfront.magellan.sample.migration.toolbar.ToolbarHelper
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import io.mockk.mockk
-import javax.inject.Singleton
 
-@Module
-object TestToolbarHelperModule {
+@BindingContainer
+object TestToolbarHelperBindings {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideToolbarHelper(): ToolbarHelper {
     return mockk<ToolbarHelper>(relaxed = true)
   }

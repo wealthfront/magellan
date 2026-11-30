@@ -1,6 +1,6 @@
 package com.wealthfront.magellan.sample.migration
 
-interface AppComponentContainer {
+interface AppGraphContainer {
 
-  fun injector(): AppComponent
+  fun injector(): AppGraph
 }

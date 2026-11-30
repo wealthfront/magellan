@@ -10,20 +10,23 @@ import com.wealthfront.magellan.sample.migration.databinding.ExpeditionBinding
 import com.wealthfront.magellan.sample.migration.tide.DogDetailsScreenFactory
 import com.wealthfront.magellan.sample.migration.tide.DogListStepFactory
 import com.wealthfront.magellan.sample.migration.toolbar.ToolbarHelper
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
 
-@Singleton
-class Expedition @Inject constructor() : LegacyJourney<ExpeditionBinding>(
+class Expedition : LegacyJourney<ExpeditionBinding>(
   ExpeditionBinding::inflate,
   ExpeditionBinding::container
 ) {
 
-  @set:Inject var navListener: LoggingNavigableListener by attachLateinitFieldToLifecycle()
+  var navListener: LoggingNavigableListener by attachLateinitFieldToLifecycle()
   @Inject lateinit var toolbarHelper: ToolbarHelper
   @Inject lateinit var dogDetailsScreenFactory: DogDetailsScreenFactory
   @Inject lateinit var dogListStepFactory: DogListStepFactory
   private val lifecycleMetricsListener by attachFieldToLifecycle(LifecycleMetricsListener())
+
+  @Inject
+  private fun injectNavListener(navListener: LoggingNavigableListener) {
+    this.navListener = navListener
+  }
 
   override fun onCreate(context: Context) {
     app(context).injector().inject(this)

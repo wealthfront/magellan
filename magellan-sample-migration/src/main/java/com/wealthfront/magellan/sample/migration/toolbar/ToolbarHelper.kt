@@ -11,7 +11,7 @@ import com.wealthfront.magellan.navigation.NavigationPropagator
  * [ToolbarHelper] provides APIs to modify the toolbar for the activity.
  *
  * Ideally, this dependency is provider by dependency injection and configured so that the views are cleaned up when the activity
- * is destroyed with the help of (subcomponents & custom scopes)[https://dagger.dev/dev-guide/subcomponents].
+ * is destroyed with the help of (graph extensions & custom scopes)[https://zacsweers.github.io/metro/latest/dependency-graphs/#graph-extensions].
  */
 @OpenForMocking
 class ToolbarHelper : LifecycleAwareComponent(), NavigationListener {

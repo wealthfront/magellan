@@ -7,9 +7,9 @@ import androidx.compose.runtime.mutableStateListOf
 import com.wealthfront.magellan.coroutines.ShownLifecycleScope
 import com.wealthfront.magellan.lifecycle.attachFieldToLifecycle
 import com.wealthfront.magellan.sample.migration.api.DogApi
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import kotlinx.coroutines.launch
 
 @AssistedFactory
@@ -17,7 +17,8 @@ fun interface DogListStepFactory {
   fun create(goToDogDetails: (name: String) -> Unit): DogListStep
 }
 
-class DogListStep @AssistedInject constructor(
+@AssistedInject
+class DogListStep(
   private val api: DogApi,
   @Assisted private val goToDogDetails: (name: String) -> Unit
 ) : ComposeStep() {

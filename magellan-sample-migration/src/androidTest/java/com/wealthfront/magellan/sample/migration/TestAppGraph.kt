@@ -1,12 +1,14 @@
 package com.wealthfront.magellan.sample.migration
 
 import com.wealthfront.magellan.sample.migration.uitest.NavigationTest
-import dagger.Component
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
 
-@Component(modules = [AppModule::class, ToolbarHelperModule::class, TestDogApiModule::class])
-@Singleton
-interface TestAppComponent : AppComponent {
+@DependencyGraph(
+  AppScope::class,
+  bindingContainers = [AppBindings::class, ToolbarHelperBindings::class, TestDogApiBindings::class]
+)
+interface TestAppGraph : AppGraph {
 
   fun inject(test: NavigationTest)
 }

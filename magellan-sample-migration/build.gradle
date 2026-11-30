@@ -1,8 +1,8 @@
 plugins {
+  id 'com.android.application'
   alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.metro)
 }
-apply plugin: 'com.android.application'
-apply plugin: 'com.google.devtools.ksp'
 
 android {
   compileSdk Versions.compileSdkVersion
@@ -67,8 +67,6 @@ dependencies {
   implementation project(':magellan-legacy')
 
   implementation libs.appCompat
-  implementation libs.dagger
-  ksp libs.daggerCompiler
 
   implementation libs.glide
   implementation libs.retrofit
@@ -87,7 +85,6 @@ dependencies {
   implementation libs.compose.tooling.preview
   implementation libs.compose.material3
 
-  kspTest libs.daggerCompiler
   testImplementation(platform(libs.compose.bom))
   testImplementation libs.junit
   testImplementation libs.testCore
@@ -99,7 +96,6 @@ dependencies {
   testImplementation libs.compose.junit4
   debugImplementation libs.compose.manifest
 
-  kspAndroidTest libs.daggerCompiler
   androidTestImplementation(platform(libs.compose.bom))
   androidTestImplementation libs.extJunit
   androidTestImplementation libs.espressoCore

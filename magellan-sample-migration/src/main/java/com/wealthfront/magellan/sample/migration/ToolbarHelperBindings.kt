@@ -1,15 +1,16 @@
 package com.wealthfront.magellan.sample.migration
 
 import com.wealthfront.magellan.sample.migration.toolbar.ToolbarHelper
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
-object ToolbarHelperModule {
+@BindingContainer
+object ToolbarHelperBindings {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideToolbarHelper(): ToolbarHelper {
     return ToolbarHelper()
   }
