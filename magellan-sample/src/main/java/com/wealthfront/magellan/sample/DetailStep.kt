@@ -6,20 +6,25 @@ import android.view.View
 import com.wealthfront.magellan.DialogCreator
 import com.wealthfront.magellan.core.Step
 import com.wealthfront.magellan.lifecycle.attachLateinitFieldToLifecycle
-import com.wealthfront.magellan.sample.App.Provider.appComponent
+import com.wealthfront.magellan.sample.App.Provider.appGraph
 import com.wealthfront.magellan.sample.databinding.DetailBinding
 import com.wealthfront.magellan.view.DialogComponent
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class DetailStep(
   private val startSecondJourney: (clickedView: View) -> Unit,
   private val startDialogStep: () -> Unit
 ) : Step<DetailBinding>(DetailBinding::inflate) {
 
-  @set:Inject var dialogComponent: DialogComponent by attachLateinitFieldToLifecycle()
+  var dialogComponent: DialogComponent by attachLateinitFieldToLifecycle()
+
+  @Inject
+  private fun injectDialogComponent(dialogComponent: DialogComponent) {
+    this.dialogComponent = dialogComponent
+  }
 
   override fun onCreate(context: Context) {
-    appComponent.inject(this)
+    appGraph.inject(this)
   }
 
   override fun onShow(context: Context, binding: DetailBinding) {
