@@ -8,8 +8,8 @@ import com.wealthfront.magellan.sample.advanced.R
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.databinding.OrderTicketsBasketBinding
+import dev.zacsweers.metro.Inject
 import java.math.BigDecimal
-import javax.inject.Inject
 
 val adultTicketCost: BigDecimal = BigDecimal("8.50")
 val childTicketCost: BigDecimal = BigDecimal("5.00")

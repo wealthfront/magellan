@@ -14,7 +14,7 @@ import com.wealthfront.magellan.navigation.ViewTemplateApplier
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.databinding.DesignCerealTemplateBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class DesignCerealJourney(private val cerealComplete: () -> Unit) : SimpleJourney() {
 

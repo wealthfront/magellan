@@ -6,7 +6,7 @@ import com.wealthfront.magellan.sample.advanced.R
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.databinding.SuggestExhibitConfirmationBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SuggestConfirmationStep(
   private val suggestionQuotaReached: Boolean = false,

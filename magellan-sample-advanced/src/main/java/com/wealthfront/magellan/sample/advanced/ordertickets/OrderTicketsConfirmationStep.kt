@@ -7,7 +7,7 @@ import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.databinding.OrderTicketsConfirmationBinding
 import com.wealthfront.magellan.sample.advanced.paymentinfo.PaymentMethod
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class OrderTicketsConfirmationStep(
   private val ticketOrder: TicketOrder,

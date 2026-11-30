@@ -8,7 +8,7 @@ import com.wealthfront.magellan.navigation.NavigationEvent
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.transitions.DefaultTransition
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SuggestExhibitJourney(private val completeSuggestion: () -> Unit) : SimpleJourney() {
 

@@ -6,7 +6,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.wealthfront.magellan.lifecycle.setContentScreen
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MainActivity : AppCompatActivity() {
 

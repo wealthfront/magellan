@@ -6,7 +6,7 @@ import com.wealthfront.magellan.databinding.MagellanSimpleJourneyBinding
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.ordertickets.TicketOrder
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class PaymentInfoJourney(
   ticketOrder: TicketOrder,

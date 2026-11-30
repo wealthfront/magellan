@@ -8,16 +8,15 @@ import com.wealthfront.magellan.navigation.NavigationOverrideProvider
 import com.wealthfront.magellan.navigation.goTo
 import com.wealthfront.magellan.sample.advanced.suggestexhibit.SuggestExhibitJourney
 import com.wealthfront.magellan.sample.advanced.update.UpdateAppStep
+import dev.zacsweers.metro.createGraph
 
 class SampleApplication : Application() {
 
-  private lateinit var appComponent: AppComponent
+  private lateinit var appGraph: AppGraph
 
   override fun onCreate() {
     super.onCreate()
-    appComponent = DaggerAppComponent.builder()
-      .appModule(AppModule())
-      .build()
+    appGraph = createGraph<AppGraph>()
 
     Magellan.init(
       navigationOverrideProvider = object : NavigationOverrideProvider {
@@ -36,8 +35,8 @@ class SampleApplication : Application() {
     )
   }
 
-  fun injector(): AppComponent {
-    return appComponent
+  fun injector(): AppGraph {
+    return appGraph
   }
 
   companion object {
