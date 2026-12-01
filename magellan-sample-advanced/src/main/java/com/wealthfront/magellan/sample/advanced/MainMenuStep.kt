@@ -11,7 +11,7 @@ import com.wealthfront.magellan.sample.advanced.designcereal.DesignCerealStartSt
 import com.wealthfront.magellan.sample.advanced.ordertickets.OrderTicketsJourney
 import com.wealthfront.magellan.sample.advanced.suggestexhibit.SuggestExhibitStartStep
 import com.wealthfront.magellan.transitions.CrossfadeTransition
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MainMenuStep(
   goToDesignCereal: () -> Unit,

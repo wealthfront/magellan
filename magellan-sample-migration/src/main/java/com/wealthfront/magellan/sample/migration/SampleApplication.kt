@@ -2,24 +2,25 @@ package com.wealthfront.magellan.sample.migration
 
 import android.app.Application
 import android.content.Context
+import dev.zacsweers.metro.createGraph
 
-class SampleApplication : Application(), AppComponentContainer {
+class SampleApplication : Application(), AppGraphContainer {
 
-  private lateinit var appComponent: AppComponent
+  private lateinit var appGraph: AppGraph
 
   override fun onCreate() {
     super.onCreate()
-    appComponent = DaggerAppComponent.create()
+    appGraph = createGraph<SampleAppGraph>()
   }
 
-  override fun injector(): AppComponent {
-    return appComponent
+  override fun injector(): AppGraph {
+    return appGraph
   }
 
   companion object {
     @JvmStatic
-    fun app(context: Context): AppComponentContainer {
-      return context.applicationContext as AppComponentContainer
+    fun app(context: Context): AppGraphContainer {
+      return context.applicationContext as AppGraphContainer
     }
   }
 }

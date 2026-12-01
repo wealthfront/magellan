@@ -10,8 +10,8 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.wealthfront.magellan.lifecycle.setContentScreen
-import com.wealthfront.magellan.sample.migration.AppComponentContainer
-import com.wealthfront.magellan.sample.migration.TestAppComponent
+import com.wealthfront.magellan.sample.migration.AppGraphContainer
+import com.wealthfront.magellan.sample.migration.TestAppGraph
 import com.wealthfront.magellan.sample.migration.api.DogBreedsResponse
 import io.mockk.coEvery
 import org.junit.Before
@@ -36,9 +36,9 @@ class DogListStepTest {
   @Before
   fun setUp() {
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val component = ((context as AppComponentContainer).injector() as TestAppComponent)
-    dogListStep = component.dogListStepFactory.create { chosenBreed = it }
-    coEvery { component.api.getAllBreeds() } returns
+    val graph = ((context as AppGraphContainer).injector() as TestAppGraph)
+    dogListStep = graph.dogListStepFactory.create { chosenBreed = it }
+    coEvery { graph.api.getAllBreeds() } returns
       DogBreedsResponse(message = mapOf("akita" to emptyList()), status = "success")
   }
 

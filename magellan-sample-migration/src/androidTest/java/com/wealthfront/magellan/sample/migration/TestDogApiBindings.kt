@@ -1,16 +1,17 @@
 package com.wealthfront.magellan.sample.migration
 
 import com.wealthfront.magellan.sample.migration.api.DogApi
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.mockito.Mockito.mock
-import javax.inject.Singleton
 
-@Module
-object TestDogApiModule {
+@BindingContainer
+object TestDogApiBindings {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideDogApi(): DogApi {
     return mock(DogApi::class.java)
   }

@@ -13,8 +13,8 @@ import com.wealthfront.magellan.sample.advanced.api.ApiClient
 import com.wealthfront.magellan.sample.advanced.databinding.BrowseCollectionBinding
 import com.wealthfront.magellan.transitions.CrossfadeTransition
 import com.wealthfront.magellan.transitions.NoAnimationTransition
+import dev.zacsweers.metro.Inject
 import io.reactivex.android.schedulers.AndroidSchedulers.mainThread
-import javax.inject.Inject
 
 class BrowseCollectionJourney : Journey<BrowseCollectionBinding>(
   BrowseCollectionBinding::inflate,

@@ -8,19 +8,19 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.core.app.launchActivity
-import com.wealthfront.magellan.sample.migration.AppComponentContainer
+import com.wealthfront.magellan.sample.migration.AppGraphContainer
 import com.wealthfront.magellan.sample.migration.CoroutineIdlingRule
 import com.wealthfront.magellan.sample.migration.DisableAnimationsAndKeyboardRule
 import com.wealthfront.magellan.sample.migration.MainActivity
-import com.wealthfront.magellan.sample.migration.TestAppComponent
+import com.wealthfront.magellan.sample.migration.TestAppGraph
 import com.wealthfront.magellan.sample.migration.api.DogApi
 import com.wealthfront.magellan.sample.migration.api.DogBreedsResponse
 import com.wealthfront.magellan.sample.migration.api.DogImageResponse
 import com.wealthfront.magellan.sample.migration.coWhen
+import dev.zacsweers.metro.Inject
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import javax.inject.Inject
 
 class NavigationTest {
 
@@ -40,7 +40,7 @@ class NavigationTest {
   @Before
   fun setup() {
     val context = ApplicationProvider.getApplicationContext<Application>()
-    ((context as AppComponentContainer).injector() as TestAppComponent).inject(this)
+    ((context as AppGraphContainer).injector() as TestAppGraph).inject(this)
 
     coWhen { api.getAllBreeds() }
       .thenReturn(DogBreedsResponse(message = mapOf("robotic" to emptyList()), status = "success"))

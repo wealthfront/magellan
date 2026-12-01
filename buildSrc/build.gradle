@@ -1,5 +1,5 @@
 plugins {
-  id 'org.jetbrains.kotlin.jvm' version '2.2.10'
+  id 'org.jetbrains.kotlin.jvm' version '2.2.21'
 }
 
 repositories {
@@ -9,7 +9,8 @@ repositories {
 
 dependencies {
   implementation 'com.android.tools.build:gradle:9.4.1'
-  implementation 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10'
+  implementation 'com.android.tools.build:gradle-kotlin:9.4.1'
+  implementation 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21'
 }
 
 kotlin {

@@ -8,7 +8,6 @@ buildscript {
   }
   dependencies {
     classpath(Plugins.kotlinGradle)
-    classpath(Plugins.ksp)
     classpath(Plugins.kotlinterGradle)
     classpath(Plugins.kotlinAllOpen)
     classpath(Plugins.detekt)
@@ -16,6 +15,7 @@ buildscript {
 }
 plugins {
   alias(libs.plugins.kotlin.compose) apply false
+  alias(libs.plugins.metro) apply false
 }
 
 apply plugin: 'io.gitlab.arturbosch.detekt'

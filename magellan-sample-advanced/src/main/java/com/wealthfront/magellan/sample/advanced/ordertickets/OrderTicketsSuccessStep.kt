@@ -5,7 +5,7 @@ import com.wealthfront.magellan.core.Step
 import com.wealthfront.magellan.sample.advanced.SampleApplication.Companion.app
 import com.wealthfront.magellan.sample.advanced.ToolbarHelper
 import com.wealthfront.magellan.sample.advanced.databinding.OrderTicketsSuccessBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class OrderTicketsSuccessStep(
   private val orderComplete: () -> Unit

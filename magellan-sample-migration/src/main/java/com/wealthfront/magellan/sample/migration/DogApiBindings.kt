@@ -1,16 +1,17 @@
 package com.wealthfront.magellan.sample.migration
 
 import com.wealthfront.magellan.sample.migration.api.DogApi
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import retrofit2.Retrofit
-import javax.inject.Singleton
 
-@Module
-object DogApiModule {
+@BindingContainer
+object DogApiBindings {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideDogApi(retrofit: Retrofit): DogApi {
     return retrofit.create(DogApi::class.java)
   }

@@ -2,9 +2,9 @@ package com.wealthfront.magellan.sample
 
 import android.content.Context
 import com.wealthfront.magellan.core.Journey
-import com.wealthfront.magellan.sample.App.Provider.appComponent
+import com.wealthfront.magellan.sample.App.Provider.appGraph
 import com.wealthfront.magellan.sample.databinding.FirstJourneyBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class FirstJourney(
   private val goToSecondJourney: () -> Unit
@@ -13,7 +13,7 @@ class FirstJourney(
   @Inject lateinit var toaster: Toaster
 
   override fun onCreate(context: Context) {
-    appComponent.inject(this)
+    appGraph.inject(this)
     navigator.goTo(IntroStep(::goToLearnMore))
   }
 

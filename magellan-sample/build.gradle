@@ -1,5 +1,7 @@
-apply plugin: 'com.android.application'
-apply plugin: 'com.google.devtools.ksp'
+plugins {
+  id 'com.android.application'
+  alias(libs.plugins.metro)
+}
 
 android {
   compileSdk Versions.compileSdkVersion
@@ -41,9 +43,6 @@ dependencies {
   implementation libs.material
   implementation libs.coroutines
   implementation libs.coroutinesAndroid
-
-  implementation libs.dagger
-  ksp libs.daggerCompiler
 
   testImplementation libs.junit
 

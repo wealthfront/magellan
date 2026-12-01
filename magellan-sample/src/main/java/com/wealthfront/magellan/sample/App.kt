@@ -1,18 +1,17 @@
 package com.wealthfront.magellan.sample
 
 import android.app.Application
-import com.wealthfront.magellan.sample.App.Provider.appComponent
+import com.wealthfront.magellan.sample.App.Provider.appGraph
+import dev.zacsweers.metro.createGraphFactory
 
 class App : Application() {
 
   override fun onCreate() {
     super.onCreate()
-    appComponent = DaggerAppComponent.builder()
-      .appModule(AppModule(applicationContext))
-      .build()
+    appGraph = createGraphFactory<AppGraph.Factory>().create(applicationContext)
   }
 
   object Provider {
-    lateinit var appComponent: AppComponent
+    lateinit var appGraph: AppGraph
   }
 }

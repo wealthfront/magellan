@@ -27,10 +27,6 @@ android {
     }
   }
   namespace 'com.wealthfront.magellan.rx'
-
-  publishing {
-    singleVariant("release")
-  }
 }
 
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
